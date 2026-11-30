@@ -42,7 +42,7 @@ The app uses SQLite and stores uploaded timetables in `uploads/`. A free Render 
 
 ## Optional Rasa setup
 
-Rasa is not required to run the Flask application. If you choose to run it separately, install a compatible Rasa version in its own environment, train the model, and set `RASA_SERVER_URL` to the REST webhook URL. The custom actions in `actions/actions.py` currently refer to table/column names that do not match the Flask app's SQLite schema, so those actions need alignment before relying on them.
+Rasa is not required to run the Flask application. If you choose to run it separately, install a compatible Rasa version in its own environment, train the model, and expose the REST webhook at the URL configured by `RASA_SERVER_URL`. The custom actions in `actions/actions.py` currently refer to table/column names that do not match the Flask app's SQLite schema, so those actions need alignment before relying on them.
 
 ## Project structure
 
@@ -62,7 +62,3 @@ requirements.txt       Python dependencies, including Gunicorn
 - Student records are visible to any logged-in user; role-based permissions are not implemented.
 - The optional Rasa custom actions need to be reconciled with the current database schema.
 - Automated Flask route tests are not yet included.
-
-## Upload status
-
-The deployment-ready project archive was prepared separately. Ensure the complete application files from that archive are added to the repository root before creating a Render service; this repository currently contains the initial setup files only.

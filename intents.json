@@ -1,0 +1,134 @@
+{
+  "intents": [
+    {
+      "tag": "greeting",
+      "patterns": [
+        "Hi",
+        "Hello",
+        "Hey",
+        "Good morning",
+        "Good afternoon",
+        "Good evening"
+      ],
+      "responses": [
+        "Hello! Welcome to Kabarak University Assistant. How can I help you today?",
+        "Hi there! Ready to explore Kabarak University?",
+        "Greetings! How can I assist with your academic journey?"
+      ]
+    },
+    {
+      "tag": "locations",
+      "patterns": [
+        "Where is the library?",
+        "Location of library",
+        "How do I get to the library?",
+        "Library location",
+        "Where can I find books?",
+        "Study area location"
+      ],
+      "responses": [
+        "The main library is located at the heart of the campus, next to the Administration Block. It's a three-story building with ample study spaces and computer labs.",
+        "You can find the library between the Administration Block and the Science Complex. Look for the large building with glass windows!",
+        "The library is centrally located on campus. From the main gate, follow the paved path straight ahead, and you'll see it on your right."
+      ]
+    },
+    {
+      "tag": "lecture_rooms",
+      "patterns": [
+        "Where is room LT1?",
+        "Location of lecture theaters",
+        "Where are classes held?",
+        "LT2 location",
+        "Lecture room 101",
+        "Science complex rooms"
+      ],
+      "responses": [
+        "Lecture theaters LT1 and LT2 are located in the Main Academic Block, ground floor. They are the large rooms with capacity for 200 students each.",
+        "Most lecture rooms are in the Academic Block. Room numbers starting with 1 (101, 102) are on ground floor, 2 (201, 202) on first floor, and so on.",
+        "The Science Complex houses specialized labs and lecture rooms for science courses. Main lecture theaters are in the central Academic Block."
+      ]
+    },
+    {
+      "tag": "cafeteria",
+      "patterns": [
+        "Where is the cafeteria?",
+        "Food court location",
+        "Where to eat?",
+        "Dining hall",
+        "Restaurant on campus"
+      ],
+      "responses": [
+        "The main cafeteria is located near the Student Center, opposite the sports field. It's open from 7 AM to 9 PM daily.",
+        "You can find the cafeteria next to the Student Center. We also have smaller food kiosks near the library and academic blocks.",
+        "The dining hall is in the Student Center building. It offers various meal options throughout the day."
+      ]
+    },
+    {
+      "tag": "administration",
+      "patterns": [
+        "Where is admin office?",
+        "Registrar location",
+        "Finance office",
+        "Admissions office",
+        "Dean's office"
+      ],
+      "responses": [
+        "The Administration Block is the first major building from the main gate. All administrative offices are located here on different floors.",
+        "You'll find the Administration Block right after the main entrance. Registrar is on ground floor, Finance on first floor, and Dean's office on second floor.",
+        "Administrative offices are centralized in the Admin Block. Look for the building with the university logo at the entrance."
+      ]
+    },
+    {
+  "tag": "classes",
+  "patterns": [
+    "When is my programming class?",
+    "Computer science timetable",
+    "Business classes schedule",
+    "Nursing lectures",
+    "Education courses timetable",
+    "When is my class?",
+    "What is my schedule?",
+    "Show my timetable",
+    "When is COMP",
+    "When is INTE",
+    "Class schedule",
+    "My classes"
+  ],
+  "responses": [
+    "I can help you find class schedules! Check your personal timetable in the Timetable section, or ask about specific courses and I'll guide you to the right information.",
+    "For detailed class schedules, please visit the Timetable section where you can view and manage your personal schedule.",
+    "Class schedules vary by program and year. You can check the general timetable notice boards or set up your personal timetable in our system."
+  ]
+},
+    {
+      "tag": "help",
+      "patterns": [
+        "Help",
+        "What can you do?",
+        "How to use this app",
+        "Features",
+        "What help can you provide"
+      ],
+      "responses": [
+        "I can help you with: Finding locations on campus, Class schedules and timetables, Student information, Setting reminders, and General university information!",
+        "I'm your Kabarak University assistant! I can help navigate campus, find classes, manage timetables, and answer general questions about university life.",
+        "Feel free to ask me about: Campus locations, Lecture rooms, Class schedules, University facilities, or use the menu to access timetable and student management features."
+      ]
+    },
+    {
+      "tag": "goodbye",
+      "patterns": [
+        "Bye",
+        "Goodbye",
+        "See you later",
+        "I have to go",
+        "Take care"
+      ],
+      "responses": [
+        "Goodbye! Have a great day at Kabarak University!",
+        "See you later! Don't hesitate to ask if you need more help.",
+        "Take care! Remember you can always come back for assistance."
+      ]
+    }
+  ]
+}

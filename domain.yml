@@ -1,0 +1,148 @@
+version: "3.1"
+
+intents:
+  - greet
+  - goodbye
+  - affirm
+  - deny
+  - mood_great
+  - mood_unhappy
+  - bot_challenge
+  - request_class_location
+  - request_facility_info
+  - request_how_to_use_facility
+  - request_lecture_profile
+  - request_timetable
+  - request_today_classes
+  - request_new_student_info
+  - ask_for_help
+  - ask_schedule
+  - find_location
+  - ask_assignment
+  - ask_exam
+  - ask_course_registration
+  - ask_grades_gpa
+  - ask_financial_aid
+  - ask_campus_news
+  - ask_academic_support
+  - ask_campus_transport
+  - ask_housing
+  - ask_contact_info
+  - ask_academic_calendar
+
+entities:
+  - class_name
+  - facility
+  - day
+  - lecturer_name
+  - location_name
+  - student_id
+  - general_query
+
+slots:
+  student_id:
+    type: text
+    influence_conversation: true
+    mappings:
+      - type: from_entity
+        entity: student_id
+
+  class_name:
+    type: text
+    influence_conversation: false
+    mappings:
+      - type: from_entity
+        entity: class_name
+
+  facility:
+    type: text
+    influence_conversation: true
+    mappings:
+      - type: from_entity
+        entity: facility
+
+  lecturer_name:
+    type: text
+    influence_conversation: false
+    mappings:
+      - type: from_entity
+        entity: lecturer_name
+
+  location_name:
+    type: text
+    influence_conversation: true
+    mappings:
+      - type: from_entity
+        entity: location_name
+
+  day:
+    type: text
+    influence_conversation: false
+    mappings:
+      - type: from_entity
+        entity: day
+
+  general_query:
+    type: text
+    influence_conversation: false
+    mappings:
+      - type: from_entity
+        entity: general_query
+
+responses:
+  utter_greet:
+    - text: "Hello! I'm your student assistant. How can I help you today?"
+
+  utter_goodbye:
+    - text: "Goodbye! Have a great day at school."
+
+  utter_mood_great:
+    - text: "That's awesome! Glad to hear you're feeling great."
+
+  utter_mood_unhappy:
+    - text: "I'm sorry to hear that. Is there anything I can do to help?"
+
+  utter_iamabot:
+    - text: "I'm a chatbot, powered by Rasa, here to help you."
+
+  utter_request_timetable:
+    - text: "Here is your requested timetable."
+
+  utter_ask_for_help:
+    - text: "I can help with class schedules, locations, facility info, and timetables. What do you need?"
+
+  utter_request_class_location:
+    - text: "I can look up class locations. Which class are you asking about?"
+
+  utter_request_facility_info:
+    - text: "I can provide info on facilities. Which one (library, gym, etc.)?"
+
+  utter_request_how_to_use_facility:
+    - text: "I can help with that. Which facility do you need instructions for?"
+
+  utter_request_lecture_profile:
+    - text: "I can look up lecturer profiles. What is their name?"
+
+  utter_request_today_classes:
+    - text: "Here are the classes I found for today."
+
+  utter_request_new_student_info:
+    - text: "Welcome! I can help with schedules, locations, and campus info. What's your first question?"
+
+  utter_find_location:
+    - text: "I can help with locations. What building or room are you looking for?"
+
+forms:
+  student_info_form:
+    required_slots:
+      - student_id
+
+actions:
+  - action_get_timetable
+  - action_get_today_classes
+  - action_get_class_location
+  - action_get_facility_info
+  - action_get_assignments
+  - action_get_exams
+  - action_get_grades
+  - action_get_financial_info
