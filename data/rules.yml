@@ -1,0 +1,136 @@
+version: "3.1"
+
+rules:
+
+# --- BASIC INTENT RESPONSES ---
+
+- rule: Say goodbye anytime the user says goodbye
+  steps:
+    - intent: goodbye
+    - action: utter_goodbye
+
+- rule: Say 'I am a bot' anytime the user challenges
+  steps:
+    - intent: bot_challenge
+    - action: utter_iamabot
+
+- rule: Say hello when user greets
+  steps:
+    - intent: greet
+    - action: utter_greet
+
+- rule: Respond to mood great
+  steps:
+    - intent: mood_great
+    - action: utter_mood_great
+
+- rule: Respond to mood unhappy
+  steps:
+    - intent: mood_unhappy
+    - action: utter_mood_unhappy
+
+- rule: Affirm intent handler
+  steps:
+    - intent: affirm
+    - action: utter_ask_for_help
+
+- rule: Deny intent handler
+  steps:
+    - intent: deny
+    - action: utter_goodbye
+
+
+# --- DIRECT ACTION RESPONSES ---
+
+- rule: Class location request
+  steps:
+    - intent: request_class_location
+    - action: action_get_class_location
+
+- rule: Facility info request
+  steps:
+    - intent: request_facility_info
+    - action: action_get_facility_info
+
+- rule: How to use facility
+  steps:
+    - intent: request_how_to_use_facility
+    - action: action_get_facility_info
+
+- rule: Lecture profile request
+  steps:
+    - intent: request_lecture_profile
+    - action: utter_request_lecture_profile
+
+- rule: Today classes request
+  steps:
+    - intent: request_today_classes
+    - action: action_get_today_classes
+
+- rule: New student info
+  steps:
+    - intent: request_new_student_info
+    - action: utter_request_new_student_info
+
+- rule: Find location request
+  steps:
+    - intent: find_location
+    - action: utter_find_location
+
+- rule: Ask schedule
+  steps:
+    - intent: ask_schedule
+    - action: utter_ask_schedule
+
+- rule: Grades/GPA request
+  steps:
+    - intent: ask_grades_gpa
+    - action: action_get_grades
+
+- rule: Assignments request
+  steps:
+    - intent: ask_assignment
+    - action: action_get_assignments
+
+- rule: Exams request
+  steps:
+    - intent: ask_exam
+    - action: action_get_exams
+
+- rule: Financial aid request
+  steps:
+    - intent: ask_financial_aid
+    - action: action_get_financial_info
+
+
+# --- TIMETABLE LOGIC WITH STUDENT INFO FORM ---
+
+- rule: Activate student info form for timetable when student_id missing
+  condition:
+    - active_loop: null
+  steps:
+    - intent: request_timetable
+    - action: student_info_form
+    - active_loop: student_info_form
+
+- rule: Submit student info form and show timetable
+  condition:
+    - active_loop: student_info_form
+  steps:
+    - action: student_info_form
+    - active_loop: null
+    - action: action_get_timetable
+
+- rule: Show timetable if student_id already known
+  steps:
+    - intent: request_timetable
+    - action: action_get_timetable
+
+
+# --- FALLBACK ---
+
+- rule: Default NLU fallback recovery
+  steps:
+    - intent: nlu_fallback
+    - action: utter_ask_for_help
+    - action: action_listen

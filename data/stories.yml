@@ -1,0 +1,85 @@
+version: "3.1"
+
+stories:
+
+# --- BASIC CONVERSATIONAL STORIES ---
+
+- story: greet and help
+  steps:
+    - intent: greet
+    - action: utter_greet
+    - intent: affirm
+    - action: utter_ask_for_help
+
+- story: unhappy mood and help
+  steps:
+    - intent: mood_unhappy
+    - action: utter_mood_unhappy
+    - intent: ask_for_help
+    - action: utter_ask_for_help
+
+- story: greeting and ask for help
+  steps:
+    - intent: greet
+    - action: utter_greet
+    - intent: ask_for_help
+    - action: utter_ask_for_help
+
+# --- STORIES FOR NEW ACADEMIC INTENTS ---
+# These are simple paths. You can make them rules later
+# if you don't need multi-turn dialogue.
+
+- story: check assignments
+  steps:
+    - intent: ask_assignment
+    - action: action_get_assignments
+
+- story: exam schedule inquiry
+  steps:
+    - intent: ask_exam
+    - action: action_get_exams
+
+- story: course registration help
+  steps:
+    - intent: ask_course_registration
+    - action: utter_ask_course_registration
+
+- story: grades and GPA check
+  steps:
+    - intent: ask_grades_gpa
+    - action: action_get_grades
+
+- story: financial aid information
+  steps:
+    - intent: ask_financial_aid
+    - action: action_get_financial_info
+
+- story: campus news inquiry
+  steps:
+    - intent: ask_campus_news
+    - action: utter_ask_campus_news
+
+- story: academic support
+  steps:
+    - intent: ask_academic_support
+    - action: utter_ask_academic_support
+
+- story: campus transport
+  steps:
+    - intent: ask_campus_transport
+    - action: utter_ask_campus_transport
+
+- story: housing information
+  steps:
+    - intent: ask_housing
+    - action: utter_ask_housing
+
+- story: contact information
+  steps:
+    - intent: ask_contact_info
+    - action: utter_ask_contact_info
+
+- story: academic calendar
+  steps:
+    - intent: ask_academic_calendar
+    - action: utter_ask_academic_calendar

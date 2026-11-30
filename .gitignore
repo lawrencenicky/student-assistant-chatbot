@@ -4,17 +4,21 @@ __pycache__/
 .venv/
 venv/
 .env
+.env.*
+!.env.example
 
-# Rasa
-.rasa/
-models/
-*.tar.gz
-
-# Local data (may contain personal information or credentials)
+# Local database and uploaded student files
 *.db
+*.sqlite
+*.sqlite3
 users.json
 uploads/*
 !uploads/.gitkeep
+
+# Rasa generated files
+.rasa/
+models/
+*.tar.gz
 
 # Editor / OS
 .history/

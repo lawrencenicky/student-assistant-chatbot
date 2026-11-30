@@ -1,0 +1,33 @@
+[1mdiff --git a/.gitignore b/.gitignore[m
+[1mindex 6ebf1ee..4ba7b71 100644[m
+[1m--- a/.gitignore[m
+[1m+++ b/.gitignore[m
+[36m@@ -4,18 +4,22 @@[m [m__pycache__/[m
+ .venv/[m
+ venv/[m
+ .env[m
+[32m+[m[32m.env.*[m
+[32m+[m[32m!.env.example[m
+ [m
+[31m-# Rasa[m
+[31m-.rasa/[m
+[31m-models/[m
+[31m-*.tar.gz[m
+[31m-[m
+[31m-# Local data (may contain personal information or credentials)[m
+[32m+[m[32m# Local database and uploaded student files[m
+ *.db[m
+[32m+[m[32m*.sqlite[m
+[32m+[m[32m*.sqlite3[m
+ users.json[m
+ uploads/*[m
+ !uploads/.gitkeep[m
+ [m
+[32m+[m[32m# Rasa generated files[m
+[32m+[m[32m.rasa/[m
+[32m+[m[32mmodels/[m
+[32m+[m[32m*.tar.gz[m
+[32m+[m
+ # Editor / OS[m
+ .history/[m
+ .vscode/[m

@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Students - Kabarak University Assistant</title>
+    <style>
+        * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #8B5FBF 0%, #E83F8F 50%, #FF7E5F 100%);
+  color: #f5f5f5;
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Header */
+header {
+  background: linear-gradient(135deg, #000428, #004e92);
+  color: white;
+  padding: 1rem 0;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+}
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: #58a6ff;
+  text-shadow: 0 0 10px rgba(0, 150, 255, 0.8);
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 2rem;
+}
+
+.nav-links a {
+  color: #e0e0e0;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.nav-links a:hover {
+  color: #00BFFF;
+}
+
+/* Main Content */
+.main-content {
+  padding: 3rem 0;
+}
+
+.section-title {
+  margin-bottom: 2rem;
+  color: #001f3f;
+  text-align: center;
+  font-weight: bold;
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.2);
+}
+
+.header-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+}
+
+/* Buttons */
+.btn {
+  padding: 12px 24px;
+  background: linear-gradient(135deg, #000428, #004e92);
+  color: white;
+  text-decoration: none;
+  border-radius: 30px;
+  transition: all 0.3s ease;
+  border: none;
+  box-shadow: 0 4px 10px rgba(0, 78, 146, 0.4);
+}
+
+.btn:hover {
+  background: linear-gradient(135deg, #004e92, #000428);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(0, 78, 146, 0.6);
+}
+
+/* Students Table */
+.students-table {
+  background: rgba(255, 255, 255, 0.95);
+  padding: 2rem;
+  border-radius: 15px;
+  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.25);
+  color: #333;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  padding: 1rem;
+  text-align: left;
+  border-bottom: 1px solid #ddd;
+}
+
+th {
+  background: linear-gradient(135deg, #000428, #004e92);
+  color: white;
+  font-weight: bold;
+}
+
+tr:hover {
+  background: rgba(0, 78, 146, 0.1);
+  transition: background 0.3s;
+}
+
+.no-data {
+  text-align: center;
+  color: #444;
+  padding: 2rem;
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  color: white;
+  padding: 2rem 0;
+  background: linear-gradient(135deg, #000428, #004e92);
+  margin-top: 3rem;
+  box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.4);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .header-actions {
+    flex-direction: column;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+
+  table {
+    font-size: 0.9rem;
+  }
+}
+
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="container">
+            <div class="logo">WELCOME, YOU CAN ADD STUDENTS HERE</div>
+            <ul class="nav-links">
+                <li><a href="{{ url_for('home') }}">Home</a></li>
+                <li><a href="{{ url_for('chatbot') }}">Chatbot</a></li>
+                <li><a href="{{ url_for('timetable') }}">Timetable</a></li>
+                <li><a href="{{ url_for('students') }}">Students</a></li>
+                <li><a href="{{ url_for('logout') }}">Logout</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <div class="container main-content">
+        <div class="header-actions">
+            <h1 class="section-title">Student Management</h1>
+            <a href="{{ url_for('add_student') }}" class="btn">Add New Student</a>
+        </div>
+
+        <!-- Students Table -->
+        <div class="students-table">
+            {% if students %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Course</th>
+                        <th>Year</th>
+                        <th>Email</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for student in students %}
+                    <tr>
+                        <td>{{ student[0] }}</td>
+                        <td>{{ student[1] }}</td>
+                        <td>{{ student[2] }}</td>
+                        <td>{{ student[3] }}</td>
+                        <td>{{ student[4] }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+            <div class="no-data">
+                <p>No students found. <a href="{{ url_for('add_student') }}">Add the first student</a></p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>

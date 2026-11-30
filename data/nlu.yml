@@ -1,0 +1,82 @@
+version: "3.1"
+
+nlu:
+
+- intent: greet
+  examples: |
+    - hello
+    - hi
+    - hey
+    - good morning
+    - good evening
+
+- intent: goodbye
+  examples: |
+    - bye
+    - goodbye
+    - see you later
+
+- intent: request_timetable
+  examples: |
+    - show me my timetable
+    - what classes do I have today
+    - can I see my schedule
+    - timetable for [U2025/001](student_id)
+    - my weekly schedule please
+    - show my class schedule
+
+- intent: request_class_location
+  examples: |
+    - where is [COMP320](class_name) class?
+    - what room is [CS101](class_name)?
+    - location for [MA103](class_name)
+
+- intent: request_today_classes
+  examples: |
+    - what classes do I have today?
+    - show today's timetable
+    - my classes for [Monday](day)
+
+- intent: ask_assignment
+  examples: |
+    - do I have any assignments?
+    - assignments due for [CS101](class_name)?
+
+- intent: ask_exam
+  examples: |
+    - when is my [COMP320](class_name) exam?
+    - exam dates for [MA103](class_name)
+
+- intent: ask_grades_gpa
+  examples: |
+    - what's my GPA?
+    - grade for [CS101](class_name)
+    - show my academic results
+
+- intent: ask_financial_aid
+  examples: |
+    - fee balance
+    - scholarship information
+    - how do I pay my tuition
+
+- regex: student_id
+  examples: |
+    - U\d{4}/\d{3}
+
+- synonym: COMP320
+  examples: |
+    - comp 320
+    - comp320
+    - computer networks
+
+- synonym: CS101
+  examples: |
+    - cs101
+    - cs 101
+    - intro to computing
+
+- synonym: MA103
+  examples: |
+    - ma103
+    - ma 103
+    - math 1
