@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+
+# Rasa
+.rasa/
+models/
+*.tar.gz
+
+# Local data (may contain personal information or credentials)
+*.db
+users.json
+uploads/*
+!uploads/.gitkeep
+
+# Editor / OS
+.history/
+.vscode/
+.idea/
+*.lnk
+.DS_Store
+Thumbs.db
