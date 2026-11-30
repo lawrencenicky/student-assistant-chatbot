@@ -1,20 +1,19 @@
 # Student Assistant Chatbot
 
-A web-based assistant for university students. Students sign in, upload their timetable, ask questions in a chat window, and find buildings on a campus map. Built with Flask and SQLite, with an optional Rasa NLU server for intent recognition. The campus data is set up for Kabarak University.
+A Flask-based student assistant for timetable questions and campus navigation. The application includes student registration and login, timetable uploads, a campus map, directions, and student-record pages. A Rasa server can optionally be connected for additional intent handling; the built-in Flask/database response path works without Rasa.
 
 ## Features
 
-- **Accounts:** register and log in (passwords are hashed with Werkzeug).
-- **Timetable upload:** upload a CSV, Excel (`.xlsx`/`.xls`) or Word (`.docx`) timetable. The app parses it into the database and the chatbot can answer questions about it.
-- **Chat assistant:** a chat page that answers timetable and campus-location questions. It calls a Rasa server when one is running and otherwise falls back to database lookups.
-- **Campus map and directions:** campus locations (library, lecture theatres, cafeteria, ICT centre, health centre and more) with map links.
-- **Student records:** list and add students.
+- Student registration and login (passwords are hashed with Werkzeug).
+- Upload timetable files in CSV, XLSX, XLS, or DOCX format and save parsed entries.
+- Ask the chatbot questions about timetable entries and campus locations.
+- View campus locations and map links.
+- View and add student records.
+- Optional Rasa integration for additional NLU/dialogue handling.
 
-## Tech stack
+## Run locally
 
-Python, Flask, SQLite, pandas, python-docx, Rasa (NLU/dialogue, optional), HTML/CSS/JavaScript.
-
-## Getting started
+Use Python 3.10 or 3.11.
 
 ```bash
 git clone https://github.com/lawrencenicky/student-assistant-chatbot.git
@@ -22,52 +21,48 @@ cd student-assistant-chatbot
 python -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-
-export SECRET_KEY="something-long-and-random"   # Windows: set SECRET_KEY=...
+export SECRET_KEY="replace-with-a-long-random-value"  # Windows: set SECRET_KEY=...
 python app.py
 ```
 
-For a production-style server such as Render, use:
+Open http://localhost:5000 and register an account. The database schema is initialized automatically when the Flask app is imported or started, including when served by Gunicorn. The app creates `students.db` in the project directory unless `DATABASE_PATH` is set.
 
-```bash
-gunicorn app:app
-```
+A sample timetable is in `sample_data/sample_timetable.csv`. To load the expanded Kabarak campus location list, run `python insert_locations.py` after the first app start.
 
-The app initializes its SQLite schema when the module is imported, including under Gunicorn. Set `SECRET_KEY` in the hosting provider's environment variables; never rely on the development fallback in a public deployment.
+## Deploy on Render
 
-Open http://localhost:5000, register an account, and try uploading `sample_data/sample_timetable.csv` on the timetable page.
+Create a **Web Service** from this repository. Use the repository root as the Root Directory (leave it blank).
 
-To load the full list of Kabarak campus locations, run `python insert_locations.py` once after the first start.
+- **Build command:** `pip install -r requirements.txt`
+- **Start command:** `gunicorn app:app`
+- **Environment variable:** `SECRET_KEY` = a long, randomly generated secret.
+- **Optional environment variable:** `RASA_SERVER_URL` = the URL of a separately hosted Rasa REST webhook. Leave unset to disable the optional Rasa call; the built-in Flask/database response path will continue to work.
 
-### Optional: run with Rasa
+The app uses SQLite and stores uploaded timetables in `uploads/`. A free Render instance without a persistent disk has ephemeral local storage: accounts, timetable records, and uploaded files may be lost when the service restarts or redeploys. Treat this as a demo deployment, not durable student-data storage. For durable use, migrate to a managed database and persistent file storage.
 
-Rasa has heavy dependencies, so install it in its own environment:
+## Optional Rasa setup
 
-```bash
-pip install rasa
-rasa train
-rasa run --enable-api        # serves the REST webhook on port 5005
-rasa run actions             # custom actions on port 5055
-```
-
-Then start `app.py` as above. The Flask app calls `http://localhost:5005/webhooks/rest/webhook`.
+Rasa is not required to run the Flask application. If you choose to run it separately, install a compatible Rasa version in its own environment, train the model, and set `RASA_SERVER_URL` to the REST webhook URL. The custom actions in `actions/actions.py` currently refer to table/column names that do not match the Flask app's SQLite schema, so those actions need alignment before relying on them.
 
 ## Project structure
 
-```
-app.py               Flask app: auth, timetable upload, map, chat routing
-templates/           HTML pages (login, chat, timetable, map, students)
-data/                Rasa training data (NLU examples, stories, rules)
-domain.yml           Rasa domain (intents, responses, actions)
-config.yml           Rasa NLP pipeline and policies
-actions/actions.py   Rasa custom actions
-sample_data/         Example timetable for testing
+```text
+app.py                 Flask application
+actions/               Optional Rasa custom actions
+data/                  Rasa NLU examples, stories, and rules
+templates/             HTML templates and static CSS
+sample_data/           Example timetable CSV
+insert_locations.py    Seed expanded campus location data
+requirements.txt       Python dependencies, including Gunicorn
 ```
 
-## Known limitations and deployment notes
+## Current limitations
 
-- Some Rasa custom actions in `actions/actions.py` query tables that do not match the current database schema, so the database-backed chat path in `app.py` is the one that works end to end today.
-- Access control is basic: any logged-in user can view and add student records. Role-based access (student vs staff) is planned.
-- SQLite is suitable for a demo; a production deployment should use PostgreSQL and a proper WSGI server.
-- A Render free instance with temporary local storage is suitable for a demo only: SQLite data and uploaded timetable files may be lost after restarts or redeploys. Use persistent storage or a managed database for durable data.
-- Automated tests for Flask routes and hosted demo screenshots are not yet included.
+- SQLite and local uploads are suitable for a demo only unless persistent storage is configured.
+- Student records are visible to any logged-in user; role-based permissions are not implemented.
+- The optional Rasa custom actions need to be reconciled with the current database schema.
+- Automated Flask route tests are not yet included.
+
+## Upload status
+
+The deployment-ready project archive was prepared separately. Ensure the complete application files from that archive are added to the repository root before creating a Render service; this repository currently contains the initial setup files only.
