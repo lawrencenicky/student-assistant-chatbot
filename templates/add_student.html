@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Add Student - Kabarak University Assistant</title>
+    <title>Add Student - KABA AI</title>
+
     <style>
         * {
             margin: 0;
@@ -12,61 +13,64 @@
         }
 
         body {
-            font-family: 'Arial', sans-serif;
-            background: #f5f5f5;
+            font-family: Arial, sans-serif;
+            background: #f4f6f4;
+            color: #333;
+        }
+
+        header {
+            background: #2c5530;
+            padding: 1rem 0;
         }
 
         .container {
-            max-width: 1200px;
-            margin: 0 auto;
+            max-width: 1100px;
+            margin: auto;
             padding: 0 20px;
-        }
-
-        /* Header */
-        header {
-            background: #2c5530;
-            color: white;
-            padding: 1rem 0;
         }
 
         nav {
             display: flex;
             justify-content: space-between;
             align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
         }
 
         .logo {
-            font-size: 1.5rem;
+            color: white;
+            font-size: 1.4rem;
             font-weight: bold;
         }
 
         .nav-links {
             display: flex;
             list-style: none;
-            gap: 2rem;
+            gap: 20px;
+            flex-wrap: wrap;
         }
 
         .nav-links a {
             color: white;
             text-decoration: none;
-            transition: opacity 0.3s;
+            font-weight: bold;
         }
 
         .nav-links a:hover {
-            opacity: 0.8;
+            text-decoration: underline;
         }
 
-        /* Main Content */
         .main-content {
-            padding: 2rem 0;
+            padding-top: 40px;
+            padding-bottom: 40px;
         }
 
         .section-title {
-            margin-bottom: 2rem;
-            color: #333;
+            text-align: center;
+            margin-bottom: 30px;
+            color: #2c5530;
         }
 
-        /* Form */
         .student-form {
             background: white;
             padding: 2rem;
@@ -93,6 +97,13 @@
             border: 1px solid #ddd;
             border-radius: 5px;
             font-size: 1rem;
+            background: white;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #2c5530;
+            box-shadow: 0 0 0 2px rgba(44, 85, 48, 0.15);
         }
 
         button {
@@ -104,7 +115,6 @@
             border-radius: 5px;
             font-size: 1rem;
             cursor: pointer;
-            transition: background 0.3s;
         }
 
         button:hover {
@@ -113,7 +123,7 @@
 
         .back-link {
             display: inline-block;
-            margin-top: 1rem;
+            margin-top: 1.5rem;
             color: #2c5530;
             text-decoration: none;
         }
@@ -122,42 +132,77 @@
             text-decoration: underline;
         }
 
+        .flash-message {
+            max-width: 600px;
+            margin: 0 auto 20px;
+            padding: 12px;
+            border-radius: 5px;
+            background: #e8f5e9;
+            color: #1e3a23;
+        }
+
         @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+            }
+
             .student-form {
                 margin: 0 1rem;
+                padding: 1.5rem;
+            }
+
+            .nav-links {
+                justify-content: center;
             }
         }
     </style>
 </head>
+
 <body>
-    <!-- Header -->
     <header>
         <nav class="container">
-            <div class="logo">KABA AI🤖</div>
+            <div class="logo">KABA AI 🤖</div>
+
             <ul class="nav-links">
                 <li><a href="{{ url_for('home') }}">Home</a></li>
                 <li><a href="{{ url_for('chatbot') }}">Chatbot</a></li>
                 <li><a href="{{ url_for('timetable') }}">Timetable</a></li>
+                <li><a href="{{ url_for('campus_map') }}">Campus Map</a></li>
+
+                {% if session.get('role') == 'admin' %}
                 <li><a href="{{ url_for('students') }}">Students</a></li>
-                <li><a href="{{ url_for('logout') }}">Logout</a></li>
+                {% endif %}
+
+                <li><form method="post" action="{{ url_for('logout') }}" style="display:inline;">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button type="submit" class="logout-link" style="background:none;border:0;font:inherit;color:inherit;cursor:pointer;padding:0;">Logout</button></form></li>
             </ul>
         </nav>
     </header>
 
-    <!-- Main Content -->
-    <div class="container main-content">
+    <main class="container main-content">
         <h1 class="section-title">Add New Student</h1>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="flash-message">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endwith %}
 
         <div class="student-form">
             <form method="POST">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                 <div class="form-group">
                     <label for="name">Full Name:</label>
-                    <input type="text" id="name" name="name" placeholder="Enter student's full name" required>
+                    <input type="text" id="name" name="name"
+                           placeholder="Enter student's full name" required>
                 </div>
 
                 <div class="form-group">
                     <label for="course">Course:</label>
-                    <input type="text" id="course" name="course" placeholder="e.g., Computer Science" required>
+                    <input type="text" id="course" name="course"
+                           placeholder="e.g., Computer Science" required>
                 </div>
 
                 <div class="form-group">
@@ -174,14 +219,17 @@
 
                 <div class="form-group">
                     <label for="email">Email:</label>
-                    <input type="email" id="email" name="email" placeholder="Enter student's email" required>
+                    <input type="email" id="email" name="email"
+                           placeholder="Enter student's email" required>
                 </div>
 
                 <button type="submit">Add Student</button>
             </form>
 
-            <a href="{{ url_for('students') }}" class="back-link">← Back to Students List</a>
+            <a href="{{ url_for('students') }}" class="back-link">
+                ← Back to Students List
+            </a>
         </div>
-    </div>
+    </main>
 </body>
 </html>

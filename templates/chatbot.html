@@ -172,6 +172,7 @@
             .input-area{padding:1rem;} 
         }
     </style>
+<meta name="csrf-token" content="{{ csrf_token() }}">
 </head>
 <body>
 
@@ -192,7 +193,13 @@
                 <li><a href="{{ url_for('chatbot') }}">Chatbot</a></li>
                 <li><a href="{{ url_for('timetable') }}">Timetable</a></li>
                 <li><a href="{{ url_for('campus_map') }}">Campus Map</a></li>
-                <li><a href="{{ url_for('logout') }}">Logout</a></li>
+
+                {% if session.get('role') == 'admin' %}
+                <li><a href="{{ url_for('students') }}">Students</a></li>
+                {% endif %}
+
+                <li><form method="post" action="{{ url_for('logout') }}" style="display:inline;">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button type="submit" class="logout-link" style="background:none;border:0;font:inherit;color:inherit;cursor:pointer;padding:0;">Logout</button></form></li>
             </ul>
         </nav>
     </header>
@@ -305,25 +312,86 @@
             if(event.key === 'Enter' && !isProcessing) sendMessage(); 
         }
 
-        function addMessage(text, sender){
-            const msgDiv = document.createElement('div');
-            msgDiv.className = `message ${sender}-message`;
-            
-            // Process links and formatting in bot messages
-            if (sender === 'bot') {
-                text = text.replace(/\[(.*?)\]\((.*?)\)/g, '<a href="$2" class="map-link" target="_blank">$1</a>');
-                text = text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
-                text = text.replace(/\n/g, '<br>');
+        function appendSafeMessageContent(container, text) {
+    const pattern = /\[([^\]]+)\]\(([^)]+)\)|\*\*([^*]+)\*\*|
+/g;
+    let lastIndex = 0;
+    let match;
+
+    while ((match = pattern.exec(text)) !== null) {
+        container.appendChild(
+            document.createTextNode(text.slice(lastIndex, match.index))
+        );
+
+        if (match[1] !== undefined) {
+            const label = match[1];
+            const rawUrl = match[2];
+
+            try {
+                const url = new URL(rawUrl, window.location.origin);
+
+                if (url.protocol === "https:" || url.protocol === "http:") {
+                    const link = document.createElement("a");
+                    link.textContent = label;
+                    link.href = url.href;
+                    link.className = "map-link";
+
+                    if (url.origin !== window.location.origin) {
+                        link.target = "_blank";
+                        link.rel = "noopener noreferrer";
+                    }
+
+                    container.appendChild(link);
+                } else {
+                    container.appendChild(document.createTextNode(label));
+                }
+            } catch {
+                container.appendChild(document.createTextNode(label));
             }
-            
-            msgDiv.innerHTML = text + `<div class="timestamp">${new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})}</div>`;
-            
-            const messagesDiv = document.getElementById('messages');
-            messagesDiv.appendChild(msgDiv);
-            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+        } else if (match[3] !== undefined) {
+            const strong = document.createElement("strong");
+            strong.textContent = match[3];
+            container.appendChild(strong);
+        } else {
+            container.appendChild(document.createElement("br"));
         }
 
-        function showTypingIndicator(){
+        lastIndex = pattern.lastIndex;
+    }
+
+    container.appendChild(document.createTextNode(text.slice(lastIndex)));
+}
+
+function addMessage(text, sender) {
+    const msgDiv = document.createElement("div");
+    msgDiv.className = `message ${sender}-message`;
+
+    const contentDiv = document.createElement("div");
+    const messageText = String(text ?? "");
+
+    if (sender === "bot") {
+        appendSafeMessageContent(contentDiv, messageText);
+    } else {
+        contentDiv.textContent = messageText;
+    }
+
+    msgDiv.appendChild(contentDiv);
+
+    const timestamp = document.createElement("div");
+    timestamp.className = "timestamp";
+    timestamp.textContent = new Date().toLocaleTimeString([], {
+        hour: "2-digit",
+        minute: "2-digit"
+    });
+
+    msgDiv.appendChild(timestamp);
+
+    const messagesDiv = document.getElementById("messages");
+    messagesDiv.appendChild(msgDiv);
+    messagesDiv.scrollTop = messagesDiv.scrollHeight;
+}
+
+function showTypingIndicator(){
             const typingDiv = document.createElement('div');
             typingDiv.id = 'typing-indicator';
             typingDiv.className = 'message bot-message';
@@ -353,7 +421,10 @@
             // Use your actual backend
             fetch('/chatbot', {
                 method: 'POST',
-                headers: {'Content-Type': 'application/json'},
+                headers: {
+            'Content-Type': 'application/json',
+            'X-CSRFToken': document.querySelector('meta[name="csrf-token"]').content
+        },
                 body: JSON.stringify({message: msg})
             })
             .then(res => res.json())

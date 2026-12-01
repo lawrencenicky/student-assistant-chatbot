@@ -1,31 +1,32 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Home - SMART CAMPUS</title>
+
     <style>
-        * { 
-            margin: 0; 
-            padding: 0; 
-            box-sizing: border-box; 
-            font-family: 'Arial', sans-serif; 
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
         }
-        
+
         body {
             background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
             color: #333;
             min-height: 100vh;
         }
 
-        /* Header */
         header {
             background: linear-gradient(135deg, #8B5FBF 0%, #E83F8F 100%);
             color: white;
             padding: 1rem 0;
             box-shadow: 0 4px 15px rgba(139, 95, 191, 0.3);
         }
-        
+
         nav {
             display: flex;
             justify-content: space-between;
@@ -34,19 +35,19 @@
             margin: 0 auto;
             padding: 0 20px;
         }
-        
+
         .logo {
             font-size: 1.8rem;
             font-weight: bold;
             color: white;
         }
-        
+
         .nav-links {
             display: flex;
             list-style: none;
             gap: 1.5rem;
         }
-        
+
         .nav-links a {
             color: white;
             text-decoration: none;
@@ -56,21 +57,19 @@
             font-weight: 500;
             border: 2px solid transparent;
         }
-        
+
         .nav-links a:hover {
             background: rgba(255,255,255,0.2);
             border-color: rgba(255,255,255,0.3);
             transform: translateY(-2px);
         }
 
-        /* Main Content */
         .container {
             max-width: 1200px;
             margin: 0 auto;
             padding: 2rem 20px;
         }
 
-        /* Welcome Section */
         .welcome-section {
             text-align: center;
             margin-bottom: 3rem;
@@ -80,7 +79,7 @@
             box-shadow: 0 10px 30px rgba(139, 95, 191, 0.1);
             border: 1px solid rgba(139, 95, 191, 0.1);
         }
-        
+
         .welcome-section h1 {
             font-size: 2.5rem;
             margin-bottom: 1rem;
@@ -89,7 +88,7 @@
             -webkit-text-fill-color: transparent;
             background-clip: text;
         }
-        
+
         .welcome-section p {
             color: #666;
             font-size: 1.2rem;
@@ -98,14 +97,13 @@
             line-height: 1.6;
         }
 
-        /* Dashboard */
         .dashboard {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
             gap: 2rem;
             margin-bottom: 3rem;
         }
-        
+
         .dashboard-card {
             background: white;
             padding: 2.5rem 2rem;
@@ -119,7 +117,7 @@
             position: relative;
             overflow: hidden;
         }
-        
+
         .dashboard-card::before {
             content: '';
             position: absolute;
@@ -129,7 +127,7 @@
             height: 4px;
             background: linear-gradient(90deg, #8B5FBF, #E83F8F, #FF7E5F);
         }
-        
+
         .dashboard-card:hover {
             transform: translateY(-5px);
             box-shadow: 0 15px 30px rgba(139, 95, 191, 0.2);
@@ -140,49 +138,48 @@
             margin-bottom: 1.5rem;
             display: inline-block;
         }
-        
+
         .chatbot-card .card-icon {
             background: linear-gradient(135deg, #8B5FBF, #E83F8F);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
         }
-        
+
         .timetable-card .card-icon {
             background: linear-gradient(135deg, #E83F8F, #FF7E5F);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
         }
-        
+
         .navigator-card .card-icon {
             background: linear-gradient(135deg, #FF7E5F, #8B5FBF);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
         }
-        
+
         .dashboard-card h3 {
             margin-bottom: 1rem;
             color: #333;
             font-size: 1.4rem;
             font-weight: 600;
         }
-        
+
         .dashboard-card p {
             color: #666;
             line-height: 1.6;
             font-size: 1rem;
         }
 
-        /* Quick Actions */
         .quick-actions {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
             gap: 1.5rem;
             margin-bottom: 3rem;
         }
-        
+
         .action-card {
             background: white;
             padding: 2rem 1.5rem;
@@ -192,52 +189,51 @@
             border: 1px solid rgba(139, 95, 191, 0.1);
             transition: transform 0.3s ease;
         }
-        
+
         .action-card:hover {
             transform: translateY(-3px);
         }
-        
+
         .action-icon {
             font-size: 2rem;
             margin-bottom: 1rem;
             display: inline-block;
         }
-        
+
         .action-1 .action-icon {
             background: linear-gradient(135deg, #8B5FBF, #E83F8F);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
         }
-        
+
         .action-2 .action-icon {
             background: linear-gradient(135deg, #E83F8F, #FF7E5F);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
         }
-        
+
         .action-3 .action-icon {
             background: linear-gradient(135deg, #FF7E5F, #8B5FBF);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
         }
-        
+
         .action-4 .action-icon {
             background: linear-gradient(135deg, #8B5FBF, #FF7E5F);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
         }
-        
+
         .action-label {
             color: #333;
             font-size: 1rem;
             font-weight: 500;
         }
 
-        /* Chatbot Preview */
         .chatbot-preview {
             background: linear-gradient(135deg, #8B5FBF 0%, #E83F8F 100%);
             border-radius: 20px;
@@ -246,17 +242,17 @@
             color: white;
             box-shadow: 0 10px 30px rgba(139, 95, 191, 0.3);
         }
-        
+
         .preview-content {
             text-align: center;
         }
-        
+
         .preview-content h2 {
             font-size: 2.2rem;
             margin-bottom: 1rem;
             color: white;
         }
-        
+
         .preview-content p {
             font-size: 1.1rem;
             margin-bottom: 2rem;
@@ -265,14 +261,14 @@
             margin-left: auto;
             margin-right: auto;
         }
-        
+
         .chat-examples {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
             gap: 1rem;
             margin-top: 2rem;
         }
-        
+
         .example {
             background: rgba(255,255,255,0.1);
             padding: 1rem;
@@ -281,18 +277,18 @@
             backdrop-filter: blur(10px);
             border: 1px solid rgba(255,255,255,0.2);
         }
-        
+
         .example-question {
             color: white;
             font-weight: 500;
             margin-bottom: 0.5rem;
         }
-        
+
         .example-answer {
             color: rgba(255,255,255,0.8);
             font-size: 0.9rem;
         }
-        
+
         .chatbot-button {
             display: inline-block;
             background: white;
@@ -306,7 +302,7 @@
             border: 2px solid white;
             margin-top: 1.5rem;
         }
-        
+
         .chatbot-button:hover {
             background: transparent;
             color: white;
@@ -314,7 +310,6 @@
             box-shadow: 0 5px 15px rgba(255,255,255,0.2);
         }
 
-        /* Footer */
         .footer {
             text-align: center;
             padding: 2rem;
@@ -323,151 +318,176 @@
             margin-top: 3rem;
         }
 
-        /* Responsive */
         @media (max-width: 768px) {
             .nav-links {
                 flex-direction: column;
                 gap: 0.5rem;
                 text-align: center;
             }
-            
+
             .dashboard {
                 grid-template-columns: 1fr;
             }
-            
+
             .welcome-section h1 {
                 font-size: 2rem;
             }
-            
+
             .welcome-section {
                 padding: 2rem 1rem;
             }
-            
+
             .chatbot-preview {
                 padding: 2rem 1.5rem;
             }
-            
+
             .chat-examples {
                 grid-template-columns: 1fr;
             }
-            
+
             .quick-actions {
                 grid-template-columns: repeat(2, 1fr);
             }
-            
+
             .logo {
                 font-size: 1.5rem;
             }
         }
-        
+
         @media (max-width: 480px) {
             .quick-actions {
                 grid-template-columns: 1fr;
             }
-            
+
             .welcome-section h1 {
                 font-size: 1.8rem;
             }
-            
+
             .preview-content h2 {
                 font-size: 1.8rem;
             }
         }
     </style>
 </head>
+
 <body>
-    <!-- Header -->
     <header>
         <nav>
             <div class="logo">SMART CAMPUS</div>
+
             <ul class="nav-links">
                 <li><a href="{{ url_for('home') }}">Home</a></li>
                 <li><a href="{{ url_for('chatbot') }}">Chatbot</a></li>
                 <li><a href="{{ url_for('timetable') }}">Timetable</a></li>
                 <li><a href="{{ url_for('campus_map') }}">Campus Map</a></li>
-                <li><a href="{{ url_for('logout') }}">Logout</a></li>
+
+                {% if session.get('role') == 'admin' %}
+                <li><a href="{{ url_for('students') }}">Students</a></li>
+                {% endif %}
+
+                <li><form method="post" action="{{ url_for('logout') }}" style="display:inline;">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button type="submit" class="logout-link" style="background:none;border:0;font:inherit;color:inherit;cursor:pointer;padding:0;">Logout</button></form></li>
             </ul>
         </nav>
     </header>
 
-    <!-- Main Content -->
     <div class="container">
-        <!-- Welcome Section -->
+
         <section class="welcome-section">
             <h1>WELCOME BACK, {{ username }}! 🎓</h1>
             <p>Your intelligent campus assistant is ready to help you navigate university life</p>
         </section>
 
-        <!-- Dashboard -->
-<section class="dashboard">
-    <a href="{{ url_for('chatbot') }}" class="dashboard-card chatbot-card">
-        <div class="card-icon">🤖</div>
-        <h3>Smart Chatbot</h3>
-        <p>Ask questions about campus locations, class schedules, and get instant AI-powered answers</p>
-    </a>
+        <section class="dashboard">
 
-    <a href="{{ url_for('timetable') }}" class="dashboard-card timetable-card">
-        <div class="card-icon">📅</div>
-        <h3>My Timetable</h3>
-        <p>Upload and manage your class schedule, view upcoming classes, and stay organized</p>
-    </a>
+            <a href="{{ url_for('chatbot') }}" class="dashboard-card chatbot-card">
+                <div class="card-icon">🤖</div>
+                <h3>Smart Chatbot</h3>
+                <p>Ask questions about campus locations, class schedules, and get instant AI-powered answers</p>
+            </a>
 
-    <a href="{{ url_for('campus_map') }}" class="dashboard-card navigator-card">
-        <div class="card-icon">🗺️</div>
-        <h3>Campus Map</h3>
-        <p>Explore interactive maps and find building locations around Kabarak University</p>
-    </a>
-</section>
+            <a href="{{ url_for('timetable') }}" class="dashboard-card timetable-card">
+                <div class="card-icon">📅</div>
+                <h3>My Timetable</h3>
+                <p>Upload and manage your class schedule, view upcoming classes, and stay organized</p>
+            </a>
 
-        <!-- Quick Actions -->
+            <a href="{{ url_for('campus_map') }}" class="dashboard-card navigator-card">
+                <div class="card-icon">🗺️</div>
+                <h3>Campus Map</h3>
+                <p>Explore interactive maps and find building locations around Kabarak University</p>
+            </a>
+
+            {% if session.get('role') == 'admin' %}
+            <a href="{{ url_for('students') }}" class="dashboard-card">
+                <div class="card-icon">🎓</div>
+                <h3>Student Management</h3>
+                <p>View registered student records and add new students.</p>
+            </a>
+            {% endif %}
+
+        </section>
+
         <div class="quick-actions">
             <div class="action-card action-1">
                 <div class="action-icon">📍</div>
                 <div class="action-label">Find Locations</div>
             </div>
+
             <div class="action-card action-2">
                 <div class="action-icon">🚶</div>
                 <div class="action-label">Get Directions</div>
             </div>
+
             <div class="action-card action-3">
                 <div class="action-icon">🏛️</div>
                 <div class="action-label">Building Info</div>
             </div>
+
             <div class="action-card action-4">
                 <div class="action-icon">⏰</div>
                 <div class="action-label">Class Times</div>
             </div>
         </div>
 
-        <!-- Chatbot Preview -->
         <section class="chatbot-preview">
             <div class="preview-content">
                 <h2>💬 Your Campus Assistant</h2>
-                <p>Chat with our AI assistant to get instant help with campus navigation, timetable queries, and university information</p>
-                
+
+                <p>
+                    Chat with our AI assistant to get instant help with campus navigation,
+                    timetable queries, and university information
+                </p>
+
                 <div class="chat-examples">
+
                     <div class="example">
                         <div class="example-question">"Where is the library?"</div>
                         <div class="example-answer">Get directions and building information</div>
                     </div>
+
                     <div class="example">
                         <div class="example-question">"When is my next class?"</div>
                         <div class="example-answer">Check your timetable instantly</div>
                     </div>
+
                     <div class="example">
                         <div class="example-question">"How to get to LT1?"</div>
                         <div class="example-answer">Step-by-step navigation guide</div>
                     </div>
+
                 </div>
-                
-                <a href="{{ url_for('chatbot') }}" class="chatbot-button">Start Chatting Now</a>
+
+                <a href="{{ url_for('chatbot') }}" class="chatbot-button">
+                    Start Chatting Now
+                </a>
             </div>
         </section>
 
-        <!-- Footer -->
         <div class="footer">
             <p>Kabarak University Smart Campus • Making Campus Life Easier</p>
         </div>
+
     </div>
 </body>
 </html>

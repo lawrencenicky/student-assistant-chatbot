@@ -27,7 +27,8 @@
                 <li><a href="{{ url_for('home') }}">Home</a></li>
                 <li><a href="{{ url_for('chatbot') }}">Chatbot</a></li>
                 <li><a href="{{ url_for('campus_map') }}">Campus Map</a></li>
-                <li><a href="{{ url_for('logout') }}">Logout</a></li>
+                <li><form method="post" action="{{ url_for('logout') }}" style="display:inline;">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button type="submit" class="logout-link" style="background:none;border:0;font:inherit;color:inherit;cursor:pointer;padding:0;">Logout</button></form></li>
             </ul>
         </nav>
     </header>
